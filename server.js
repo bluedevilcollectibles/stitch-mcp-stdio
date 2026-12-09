@@ -24,14 +24,33 @@
  *   }
  */
 
-// The Stitch SDK pulls in undici 7, which needs Node.js 20.18.1 or newer.
-// Check before importing anything, so older Node gets a clear message
-// instead of "ReferenceError: File is not defined".
-const [major, minor, patch] = process.versions.node.split(".").map(Number);
-const supported = major > 20 || (major === 20 && (minor > 18 || (minor === 18 && patch >= 1)));
-if (!supported) {
+// The Stitch SDK pulls in undici 7, which expects a global File class.
+// Node 20+ has one. Node 18.13+ and 19.2+ ship the same class in node:buffer;
+// Node 18.0-18.12 and 19.0-19.1 have Blob but no File, so they get a minimal
+// stand-in. Tested live against Stitch on Node 18.0.0, 18.12.1, 18.13.0,
+// 18.20.8, 19.0.0, 19.1.0, 20.0.0 and 22. Do this before importing the SDK;
+// Node older than 18 gets a clear message instead of
+// "ReferenceError: File is not defined".
+if (typeof globalThis.File === "undefined") {
+  const { File } = await import("node:buffer");
+  if (File) {
+    globalThis.File = File;
+  } else if (typeof globalThis.Blob === "function") {
+    globalThis.File = class File extends Blob {
+      constructor(bits, name, options = {}) {
+        super(bits, options);
+        this.name = String(name);
+        this.lastModified = options.lastModified ?? Date.now();
+      }
+      get [Symbol.toStringTag]() {
+        return "File";
+      }
+    };
+  }
+}
+if (typeof globalThis.File === "undefined") {
   process.stderr.write(
-    `ERROR: stitch-mcp-stdio needs Node.js 20.18.1 or newer; this is ${process.version}.\n` +
+    `ERROR: stitch-mcp-stdio needs Node.js 18 or newer; this is ${process.version}.\n` +
       "Upgrade Node.js (https://nodejs.org) and restart your MCP client.\n"
   );
   process.exit(1);

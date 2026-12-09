@@ -12,7 +12,9 @@ The official `@_davideast/stitch-mcp` package runs a proxy subprocess that suffe
 
 ## Setup
 
-Requires Node.js 20.18.1 or newer.
+Requires Node.js 18 or newer. On Node 18 to 20.18.0, npm prints an `EBADENGINE` warning
+for some dependencies; it is only a warning and the server runs. If you have turned on
+npm's `engine-strict` setting, use Node.js 20.18.1 or newer.
 
 ### 1. Get a Stitch API key
 
@@ -36,7 +38,7 @@ Point any MCP-compatible client (Claude Code, Claude Desktop, Cursor, Gemini CLI
 }
 ```
 
-`npx -y` downloads + runs the latest version without a permanent install. To pin a version use `stitch-mcp-stdio@1.1.0`.
+`npx -y` downloads + runs the latest version without a permanent install. To pin a version use `stitch-mcp-stdio@1.1.1`.
 
 ### Alternative: local clone (if you'd rather not use npx)
 
@@ -50,7 +52,7 @@ Then point the client at `node /path/to/stitch-mcp-stdio/server.js` instead of `
 
 ## Available tools
 
-Tools come live from Google's Stitch service when the server starts, so new Stitch tools appear without a new release of this package. As of v1.1.0 (December 2026) that is 19 tools:
+Tools come live from Google's Stitch service when the server starts, so new Stitch tools appear without a new release of this package. The one exception is `download_assets`, which the Stitch SDK provides locally. As of v1.1.0 (December 2026) that is 19 tools:
 
 | Tool | Description |
 |------|-------------|
