@@ -8,65 +8,93 @@
     "source": "github"
   },
   "version_detail": {
-    "version": "1.0.0",
-    "release_date": "2026-04-04"
+    "version": "1.1.0",
+    "release_date": "2026-12-09"
   },
   "packages": [
     {
       "registry_name": "npm",
       "name": "stitch-mcp-stdio",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ],
   "remotes": [],
   "tools": [
     {
       "name": "create_project",
-      "description": "Create a new Stitch design project"
-    },
-    {
-      "name": "list_projects",
-      "description": "List all Stitch projects"
+      "description": "Create a new Stitch project"
     },
     {
       "name": "get_project",
-      "description": "Get project details"
+      "description": "Get a project's details"
     },
     {
-      "name": "generate_screen_from_text",
-      "description": "Generate a UI screen from a text prompt"
+      "name": "update_project",
+      "description": "Update a project's title, theme, visibility or screen layout"
     },
     {
-      "name": "edit_screens",
-      "description": "Edit existing screens"
+      "name": "delete_project",
+      "description": "Delete a project"
+    },
+    {
+      "name": "list_projects",
+      "description": "List projects, most recently updated first"
     },
     {
       "name": "list_screens",
-      "description": "List screens in a project"
+      "description": "List the screens in a project"
     },
     {
       "name": "get_screen",
-      "description": "Get screen details and code"
+      "description": "Get a screen's details"
+    },
+    {
+      "name": "update_screen",
+      "description": "Replace a screen's HTML code or screenshot"
+    },
+    {
+      "name": "download_file",
+      "description": "Download a screen's HTML code or screenshot"
+    },
+    {
+      "name": "generate_screen_from_text",
+      "description": "Generate a new screen from a text prompt"
+    },
+    {
+      "name": "edit_screens",
+      "description": "Edit existing screens with a text prompt"
     },
     {
       "name": "generate_variants",
-      "description": "Generate design variants"
+      "description": "Generate variants of existing screens"
+    },
+    {
+      "name": "upload_design_md",
+      "description": "Upload a DESIGN.md file to a project"
     },
     {
       "name": "create_design_system",
-      "description": "Create a design system"
+      "description": "Create a design system for a project"
     },
     {
-      "name": "list_design_systems",
-      "description": "List design systems"
+      "name": "create_design_system_from_design_md",
+      "description": "Create a design system from an uploaded DESIGN.md"
     },
     {
       "name": "update_design_system",
       "description": "Update a design system"
     },
     {
+      "name": "list_design_systems",
+      "description": "List a project's design systems"
+    },
+    {
       "name": "apply_design_system",
       "description": "Apply a design system to screens"
+    },
+    {
+      "name": "download_assets",
+      "description": "Download screens and assets to a local folder"
     }
   ],
   "categories": ["design", "ai", "ui"],
