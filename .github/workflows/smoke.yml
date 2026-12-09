@@ -18,8 +18,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 18 checks the clear "Node too old" error; 20 and 22 run the full test.
-        node: [18, 20, 22]
+        # 18 checks the clear "Node too old" error; 20.0.0 is the supported floor;
+        # 20 and 22 run the full test on current releases.
+        node: [18, "20.0.0", 20, 22]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

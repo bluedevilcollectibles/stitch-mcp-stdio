@@ -12,7 +12,7 @@ The official `@_davideast/stitch-mcp` package runs a proxy subprocess that suffe
 
 ## Setup
 
-Requires Node.js 20.18.1 or newer.
+Requires Node.js 20 or newer.
 
 ### 1. Get a Stitch API key
 
@@ -36,7 +36,7 @@ Point any MCP-compatible client (Claude Code, Claude Desktop, Cursor, Gemini CLI
 }
 ```
 
-`npx -y` downloads + runs the latest version without a permanent install. To pin a version use `stitch-mcp-stdio@1.1.0`.
+`npx -y` downloads + runs the latest version without a permanent install. To pin a version use `stitch-mcp-stdio@1.1.1`.
 
 ### Alternative: local clone (if you'd rather not use npx)
 

@@ -24,14 +24,14 @@
  *   }
  */
 
-// The Stitch SDK pulls in undici 7, which needs Node.js 20.18.1 or newer.
+// The Stitch SDK pulls in undici 7, which uses the global File class that
+// Node.js 18 lacks (tested: Node 20.0.0 runs fully, Node 18 crashes).
 // Check before importing anything, so older Node gets a clear message
 // instead of "ReferenceError: File is not defined".
-const [major, minor, patch] = process.versions.node.split(".").map(Number);
-const supported = major > 20 || (major === 20 && (minor > 18 || (minor === 18 && patch >= 1)));
-if (!supported) {
+const major = Number(process.versions.node.split(".")[0]);
+if (major < 20) {
   process.stderr.write(
-    `ERROR: stitch-mcp-stdio needs Node.js 20.18.1 or newer; this is ${process.version}.\n` +
+    `ERROR: stitch-mcp-stdio needs Node.js 20 or newer; this is ${process.version}.\n` +
       "Upgrade Node.js (https://nodejs.org) and restart your MCP client.\n"
   );
   process.exit(1);

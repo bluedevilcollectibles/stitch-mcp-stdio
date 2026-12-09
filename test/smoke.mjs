@@ -19,13 +19,12 @@ function fail(msg) {
   process.exit(1);
 }
 
-// 0. On Node older than 20.18.1 the server must refuse with a clear message.
-const [maj, min, pat] = process.versions.node.split(".").map(Number);
-const supported = maj > 20 || (maj === 20 && (min > 18 || (min === 18 && pat >= 1)));
-if (!supported) {
+// 0. On Node older than 20 the server must refuse with a clear message.
+const maj = Number(process.versions.node.split(".")[0]);
+if (maj < 20) {
   const old = spawnSync(process.execPath, [server], { env: { ...process.env }, encoding: "utf8", timeout: 15000 });
   if (old.status === 0) fail("server started on unsupported Node " + process.version);
-  if (!/needs Node\.js 20\.18\.1 or newer/.test(old.stderr)) fail("unclear error on old Node: " + old.stderr.slice(0, 300));
+  if (!/needs Node\.js 20 or newer/.test(old.stderr)) fail("unclear error on old Node: " + old.stderr.slice(0, 300));
   console.log("PASS: clear error on unsupported Node " + process.version);
   process.exit(0);
 }
