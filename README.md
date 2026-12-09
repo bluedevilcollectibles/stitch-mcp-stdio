@@ -12,7 +12,9 @@ The official `@_davideast/stitch-mcp` package runs a proxy subprocess that suffe
 
 ## Setup
 
-Requires Node.js 18 or newer.
+Requires Node.js 18 or newer. On Node 18 to 20.18.0, npm prints an `EBADENGINE` warning
+for some dependencies; it is only a warning and the server runs. If you have turned on
+npm's `engine-strict` setting, use Node.js 20.18.1 or newer.
 
 ### 1. Get a Stitch API key
 
