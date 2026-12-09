@@ -12,7 +12,7 @@ The official `@_davideast/stitch-mcp` package runs a proxy subprocess that suffe
 
 ## Setup
 
-Requires Node.js 20 or newer.
+Requires Node.js 18.13 or newer.
 
 ### 1. Get a Stitch API key
 
@@ -50,7 +50,7 @@ Then point the client at `node /path/to/stitch-mcp-stdio/server.js` instead of `
 
 ## Available tools
 
-Tools come live from Google's Stitch service when the server starts, so new Stitch tools appear without a new release of this package. As of v1.1.0 (December 2026) that is 19 tools:
+Tools come live from Google's Stitch service when the server starts, so new Stitch tools appear without a new release of this package. The one exception is `download_assets`, which the Stitch SDK provides locally. As of v1.1.0 (December 2026) that is 19 tools:
 
 | Tool | Description |
 |------|-------------|
