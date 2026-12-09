@@ -12,7 +12,7 @@ The official `@_davideast/stitch-mcp` package runs a proxy subprocess that suffe
 
 ## Setup
 
-Requires Node.js 18.13 or newer.
+Requires Node.js 18 or newer.
 
 ### 1. Get a Stitch API key
 
