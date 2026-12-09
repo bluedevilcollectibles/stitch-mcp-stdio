@@ -1,5 +1,7 @@
 # stitch-mcp-stdio
 
+[![bluedevilcollectibles/stitch-mcp-stdio MCP server](https://glama.ai/mcp/servers/bluedevilcollectibles/stitch-mcp-stdio/badges/score.svg)](https://glama.ai/mcp/servers/bluedevilcollectibles/stitch-mcp-stdio)
+
 Stable stdio MCP server for [Google Stitch](https://stitch.withgoogle.com) AI UI design tool.
 
 Drop-in replacement for `@_davideast/stitch-mcp` that eliminates the proxy layer crash (libuv `UV_HANDLE_CLOSING` assertion failure on Windows and intermittent connection drops on other platforms).
