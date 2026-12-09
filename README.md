@@ -12,6 +12,8 @@ The official `@_davideast/stitch-mcp` package runs a proxy subprocess that suffe
 
 ## Setup
 
+Requires Node.js 20.18.1 or newer.
+
 ### 1. Get a Stitch API key
 
 Go to [stitch.withgoogle.com](https://stitch.withgoogle.com) -> Profile -> Settings -> API Key.

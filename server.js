@@ -24,8 +24,21 @@
  *   }
  */
 
-import { StitchProxy } from "@google/stitch-sdk";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+// The Stitch SDK pulls in undici 7, which needs Node.js 20.18.1 or newer.
+// Check before importing anything, so older Node gets a clear message
+// instead of "ReferenceError: File is not defined".
+const [major, minor, patch] = process.versions.node.split(".").map(Number);
+const supported = major > 20 || (major === 20 && (minor > 18 || (minor === 18 && patch >= 1)));
+if (!supported) {
+  process.stderr.write(
+    `ERROR: stitch-mcp-stdio needs Node.js 20.18.1 or newer; this is ${process.version}.\n` +
+      "Upgrade Node.js (https://nodejs.org) and restart your MCP client.\n"
+  );
+  process.exit(1);
+}
+
+const { StitchProxy } = await import("@google/stitch-sdk");
+const { StdioServerTransport } = await import("@modelcontextprotocol/sdk/server/stdio.js");
 
 const apiKey = process.env.STITCH_API_KEY;
 if (!apiKey) {

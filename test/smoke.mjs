@@ -19,12 +19,23 @@ function fail(msg) {
   process.exit(1);
 }
 
+// 0. On Node older than 20.18.1 the server must refuse with a clear message.
+const [maj, min, pat] = process.versions.node.split(".").map(Number);
+const supported = maj > 20 || (maj === 20 && (min > 18 || (min === 18 && pat >= 1)));
+if (!supported) {
+  const old = spawnSync(process.execPath, [server], { env: { ...process.env }, encoding: "utf8", timeout: 15000 });
+  if (old.status === 0) fail("server started on unsupported Node " + process.version);
+  if (!/needs Node\.js 20\.18\.1 or newer/.test(old.stderr)) fail("unclear error on old Node: " + old.stderr.slice(0, 300));
+  console.log("PASS: clear error on unsupported Node " + process.version);
+  process.exit(0);
+}
+
 // 1. Fail-closed check: no key means a clear error and a non-zero exit.
 const noKeyEnv = { ...process.env };
 delete noKeyEnv.STITCH_API_KEY;
 const r = spawnSync(process.execPath, [server], { env: noKeyEnv, encoding: "utf8", timeout: 15000 });
 if (r.status === 0) fail("server started without STITCH_API_KEY");
-if (!/STITCH_API_KEY/.test(r.stderr)) fail("missing-key error does not name STITCH_API_KEY");
+if (!/STITCH_API_KEY/.test(r.stderr)) fail("missing-key error does not name STITCH_API_KEY: " + r.stderr.slice(0, 300));
 console.log("PASS: refuses to start without STITCH_API_KEY");
 
 if (!process.env.STITCH_API_KEY) {
