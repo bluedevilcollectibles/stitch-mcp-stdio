@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node test/smoke.mjs"
+    "test": "node test/guidance.mjs && node test/smoke.mjs"
   },
   "files": [
     "server.js",
