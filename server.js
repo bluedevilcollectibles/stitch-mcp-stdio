@@ -69,7 +69,74 @@ if (!apiKey) {
 }
 
 const proxy = new StitchProxy({ apiKey });
-const transport = new StdioServerTransport();
+const guidance = {
+  get_screen:
+    "Read one screen by its full resource name (for example, projects/123/screens/456). Use " +
+    "list_screens to find the name first. The returned screen may include HTML and screenshot file " +
+    "references. Pass a file name to download_file to read its contents.",
+  update_screen:
+    "Use for a direct replacement when you already have HTML or screenshot bytes. Supply the " +
+    "screen resource name and the corresponding base64 field (htmlCodeBase64 or screenshotBase64). " +
+    "Limit updateMask to the intended fields. This changes the existing screen and returns its " +
+    "updated record. For a natural-language change, use edit_screens.",
+  list_design_systems:
+    "Find reusable styles before creating or changing one. Pass projectId for the target project. " +
+    "Review the returned design systems and select the intended asset before using " +
+    "apply_design_system on screens or update_design_system on the style itself.",
+  create_project:
+    "Start a separate workspace for a new design. Check list_projects first if the user may " +
+    "already have one. Give title a recognizable name, such as Store checkout. Save the returned " +
+    "project identifier for later screen generation. This creates a persistent project.",
+  edit_screens:
+    "Use a prompt to revise selected screens in place. Get selectedScreenIds from list_screens for " +
+    "the same projectId and describe the desired change in prompt. Inspect the resulting design " +
+    "before further edits. Use generate_variants for alternatives or update_screen for exact file " +
+    "replacements.",
+  generate_screen_from_text:
+    "Start a new screen from a brief. To revise a specific existing screen choose edit_screens, or " +
+    "use generate_variants to explore alternatives based on it.",
+  generate_variants:
+    "Explore alternative designs based on selectedScreenIds. Specify the variation in prompt and " +
+    "variantOptions. Choose edit_screens for a targeted revision to the original.",
+  create_design_system:
+    "Start from design settings such as palette and typography. For an existing DESIGN.md file, " +
+    "begin with upload_design_md. To revise an existing asset, use update_design_system.",
+  upload_design_md:
+    "First step for a local DESIGN.md file. Supply its base64 content in designMdBase64 and the " +
+    "target projectId. Use the returned screen reference in the import step.",
+  create_design_system_from_design_md:
+    "Import an already uploaded DESIGN.md. Identify the upload with selectedScreenInstance in the " +
+    "same project. Use create_design_system to start from style settings instead.",
+  update_design_system:
+    "Change a design system's definition by resource name. To style selected screens with an " +
+    "existing definition, use apply_design_system.",
+  apply_design_system:
+    "Choose an existing assetId from list_design_systems and target only the requested screen " +
+    "instances. To change the shared style definition itself, use update_design_system.",
+  download_file: "Read one file into the response. For a project export to a local folder, choose download_assets.",
+  download_assets:
+    "Export a project's screens and assets to disk on the MCP server host. Pass projectId and a " +
+    "writable outputDir, preferably an empty directory to avoid replacing existing files. Returns " +
+    "a text confirmation with the destination. To retrieve one screen's HTML or image in the " +
+    "response, use download_file.",
+};
+
+function describeTool(tool) {
+  if (!Object.hasOwn(guidance, tool.name)) return tool;
+  const description = [tool.description, guidance[tool.name]].filter(Boolean).join("\n\n");
+  return { ...tool, description };
+}
+
+// Decorate the list after the SDK refreshes discovery and adds its local export tool.
+class StitchTransport extends StdioServerTransport {
+  send(message) {
+    const result = message.result;
+    if (!Array.isArray(result?.tools) || result.content) return super.send(message);
+    return super.send({ ...message, result: { ...result, tools: result.tools.map(describeTool) } });
+  }
+}
+
+const transport = new StitchTransport();
 
 // Clean shutdown on signals
 function shutdown() {
