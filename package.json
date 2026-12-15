@@ -1,6 +1,6 @@
 {
   "name": "stitch-mcp-stdio",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Stable stdio MCP server for Google Stitch AI UI design tool. Drop-in replacement for @_davideast/stitch-mcp that doesn't crash.",
   "type": "module",
   "main": "server.js",
