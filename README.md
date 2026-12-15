@@ -38,7 +38,7 @@ Point any MCP-compatible client (Claude Code, Claude Desktop, Cursor, Gemini CLI
 }
 ```
 
-`npx -y` downloads + runs the latest version without a permanent install. To pin a version use `stitch-mcp-stdio@1.1.1`.
+`npx -y` downloads + runs the latest version without a permanent install. To pin a version use `stitch-mcp-stdio@1.2.0`.
 
 ### Alternative: local clone (if you'd rather not use npx)
 
